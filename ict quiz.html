@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: lightgray;
+        }
+
+        .product, .cart {
+            background-color: white;
+            padding: 15px;
+            margin: 10px;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            padding: 8px;
+            border: none;
+        }
+
+        .remove {
+            background-color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Shopping Cart</h1>
+
+    <h2>Products</h2>
+
+    <div class="product">
+        <h3>Laptop Bag</h3>
+        <p>Rs. 2000</p>
+        <button onclick="addProduct('Shirt', 1000)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h3>Headphones</h3>
+        <p>Rs. 1500</p>
+        <button onclick="addProduct('Shoes', 2000)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h3>Computer Mouse</h3>
+        <p>Rs. 800</p>
+        <button onclick="addProduct('Watch', 1500)">Add to Cart</button>
+    </div>
+
+    <div class="cart">
+        <h2>My Cart</h2>
+
+        <div id="cartItems"></div>
+
+        <h3>Total Price: Rs. <span id="total">0</span></h3>
+    </div>
+
+    <script>
+
+        let cart = [];
+        let total = 0;
+
+        function addProduct(name, price) {
+
+            cart.push(name + " - Rs. " + price);
+
+            total = total + price;
+
+            showCart();
+        }
+
+        function removeProduct(index, price) {
+
+            cart.splice(index, 1);
+
+            total = total - price;
+
+            showCart();
+        }
+
+        function showCart() {
+
+            let items = "";
+
+            for (let i = 0; i < cart.length; i++) {
+
+                items += cart[i] +
+                " <button onclick='removeProduct(" + i + ", " +
+                cart[i].split("Rs. ")[1] + ")'>Remove</button><br><br>";
+
+            }
+
+            document.getElementById("cartItems").innerHTML = items;
+
+            document.getElementById("total").innerHTML = total;
+        }
+
+    </script>
+
+</body>
+</html>
